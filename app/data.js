@@ -1,0 +1,136 @@
+// RuangUang — data model. Satu sumber angka untuk seluruh situs.
+// Semua angka dalam rupiah (bilangan bulat). Tahun situs: November 2026.
+window.RUANG = {
+  household: {
+    name: "Keluarga Santoso",
+    place: "Jakarta Utara — Kalibaru, Penjaringan",
+    month: "November 2026",
+    members: [
+      { name: "Budi Santoso", age: 41, role: "Pedagang kopi keliling", income: 8200000 },
+      { name: "Rina Santoso", age: 39, role: "Jualan online fashion", income: 3800000 },
+      { name: "Dimas Santoso", age: 14, role: "Siswa SMP", income: 0 }
+    ],
+    sideIncome: 700000,
+    penyisihan: 400000,
+    penyisihanLabel: "Iuran kesehatan dan pensiun"
+  },
+  categories: [
+    { id: "makanan", name: "Makanan", budget: 5500000, color: "#2E5C40" },
+    { id: "transport", name: "Transport", budget: 700000, color: "#368C8C" },
+    { id: "hunian", name: "Hunian & listrik", budget: 1100000, color: "#C49660" },
+    { id: "kesehatan", name: "Kesehatan", budget: 350000, color: "#7C5662" },
+    { id: "pendidikan", name: "Pendidikan", budget: 600000, color: "#C89B2C" },
+    { id: "lain", name: "Lain-lain", budget: 2300000, color: "#968278" },
+    { id: "cicilan", name: "Cicilan", budget: 400000, color: "#784628" },
+    { id: "tabungan", name: "Tabungan wajib", budget: 1250000, color: "#2E6E46", transfer: true }
+  ],
+  // Transaksi November 2026. Jumlah per kategori (belanja) sudah dicocokkan:
+  // Makanan 5.675.000, Transport 680.000, Hunian & listrik 1.080.000,
+  // Kesehatan 320.000, Pendidikan 580.000, Lain-lain 2.345.000,
+  // Cicilan 370.000 — total belanja 11.050.000. Pemasukan 12.700.000.
+  // Tabungan wajib adalah transfer (bukan belanja): 1.000.000 + 250.000.
+  transactions: [
+    { date: "2026-11-01", desc: "Gaji Budi — kopi keliling", cat: "pemasukan", amount: 8200000 },
+    { date: "2026-11-01", desc: "Gaji Rina — jualan online", cat: "pemasukan", amount: 3800000 },
+    { date: "2026-11-01", desc: "Pendapatan sampingan", cat: "pemasukan", amount: 700000 },
+    { date: "2026-11-03", desc: "Disiplin dompet darurat", cat: "tabungan", amount: -1000000 },
+    { date: "2026-11-03", desc: "Beras 10 kg", cat: "makanan", amount: -185000 },
+    { date: "2026-11-03", desc: "Daging ayam 2 kg", cat: "makanan", amount: -98000 },
+    { date: "2026-11-04", desc: "Minyak goreng", cat: "makanan", amount: -42000 },
+    { date: "2026-11-05", desc: "Beras 5 kg", cat: "makanan", amount: -92000 },
+    { date: "2026-11-06", desc: "Telur 30 butir", cat: "makanan", amount: -120000 },
+    { date: "2026-11-07", desc: "Sayur dan buah", cat: "makanan", amount: -120000 },
+    { date: "2026-11-08", desc: "Bensin motor belanja", cat: "transport", amount: -65000 },
+    { date: "2026-11-09", desc: "Ikan lele 2 kg", cat: "makanan", amount: -110000 },
+    { date: "2026-11-09", desc: "Retribusi sampah", cat: "transport", amount: -25000 },
+    { date: "2026-11-10", desc: "Kopi dan gula Budi", cat: "makanan", amount: -75000 },
+    { date: "2026-11-10", desc: "Obat luka Dimas", cat: "kesehatan", amount: -42000 },
+    { date: "2026-11-10", desc: "Obat batuk Rina", cat: "kesehatan", amount: -88000 },
+    { date: "2026-11-11", desc: "Lauk pauk rutin", cat: "makanan", amount: -145000 },
+    { date: "2026-11-11", desc: "Listrik November", cat: "hunian", amount: -640000 },
+    { date: "2026-11-11", desc: "Air PDAM", cat: "hunian", amount: -180000 },
+    { date: "2026-11-12", desc: "Camilan anak", cat: "makanan", amount: -60000 },
+    { date: "2026-11-12", desc: "Sewa kos", cat: "hunian", amount: -260000 },
+    { date: "2026-11-13", desc: "Beras 5 kg", cat: "makanan", amount: -92000 },
+    { date: "2026-11-13", desc: "Les privat bahasa Inggris Dimas", cat: "pendidikan", amount: -350000 },
+    { date: "2026-11-14", desc: "Bumbu dapur", cat: "makanan", amount: -58000 },
+    { date: "2026-11-14", desc: "Buku dan alat tulis", cat: "pendidikan", amount: -230000 },
+    { date: "2026-11-14", desc: "Alat kesehatan rumah tangga", cat: "kesehatan", amount: -190000 },
+    { date: "2026-11-15", desc: "Jajanan pasar", cat: "makanan", amount: -85000 },
+    { date: "2026-11-15", desc: "Bensin tambahan ke pasar", cat: "transport", amount: -75000 },
+    { date: "2026-11-15", desc: "Bikin kue untuk jualan Rina", cat: "lain", amount: -180000 },
+    { date: "2026-11-16", desc: "Sembako mingguan", cat: "makanan", amount: -1900000 },
+    { date: "2026-11-16", desc: "Kemasan dan stiker", cat: "lain", amount: -145000 },
+    { date: "2026-11-16", desc: "Ojek ke pengiriman", cat: "transport", amount: -45000 },
+    { date: "2026-11-17", desc: "Beras 10 kg", cat: "makanan", amount: -185000 },
+    { date: "2026-11-17", desc: "Angsuran kartu kredit", cat: "cicilan", amount: -240000 },
+    { date: "2026-11-17", desc: "Cicilan paylater", cat: "cicilan", amount: -130000 },
+    { date: "2026-11-17", desc: "Bensin motor", cat: "transport", amount: -65000 },
+    { date: "2026-11-18", desc: "Daging sapi 3 kg", cat: "makanan", amount: -265000 },
+    { date: "2026-11-18", desc: "Tambahan tabungan dompet darurat", cat: "tabungan", amount: -250000 },
+    { date: "2026-11-18", desc: "Transport anak ke les", cat: "transport", amount: -50000 },
+    { date: "2026-11-18", desc: "Bawaan kue ke mitra", cat: "lain", amount: -95000 },
+    { date: "2026-11-19", desc: "Ayam potong 5 ekor", cat: "makanan", amount: -165000 },
+    { date: "2026-11-19", desc: "Listrik tambahan bengkel", cat: "lain", amount: -55000 },
+    { date: "2026-11-20", desc: "Sayur dan bumbu", cat: "makanan", amount: -70000 },
+    { date: "2026-11-20", desc: "Bensin motor", cat: "transport", amount: -65000 },
+    { date: "2026-11-20", desc: "Pulsa dan data mitra", cat: "lain", amount: -120000 },
+    { date: "2026-11-21", desc: "Minuman kemasan", cat: "makanan", amount: -45000 },
+    { date: "2026-11-21", desc: "Tol dalam kota", cat: "transport", amount: -30000 },
+    { date: "2026-11-21", desc: "Iklan media sosial", cat: "lain", amount: -250000 },
+    { date: "2026-11-22", desc: "Bumbu masak", cat: "makanan", amount: -60000 },
+    { date: "2026-11-22", desc: "Ojek pulang larut", cat: "transport", amount: -40000 },
+    { date: "2026-11-22", desc: "Paket pengiriman", cat: "lain", amount: -85000 },
+    { date: "2026-11-23", desc: "Buah segar", cat: "makanan", amount: -90000 },
+    { date: "2026-11-23", desc: "Bumbu tambahan jualan", cat: "lain", amount: -70000 },
+    { date: "2026-11-24", desc: "Lauk natal awal", cat: "makanan", amount: -210000 },
+    { date: "2026-11-24", desc: "Bensin motor", cat: "transport", amount: -65000 },
+    { date: "2026-11-24", desc: "Perbaikan mesin kue", cat: "lain", amount: -350000 },
+    { date: "2026-11-25", desc: "Camilan gathering", cat: "makanan", amount: -120000 },
+    { date: "2026-11-25", desc: "Transport barang jualan", cat: "transport", amount: -75000 },
+    { date: "2026-11-25", desc: "Konsumsi pertemuan RT", cat: "lain", amount: -180000 },
+    { date: "2026-11-26", desc: "Sembako akhir", cat: "makanan", amount: -1283000 },
+    { date: "2026-11-26", desc: "Bensin motor", cat: "transport", amount: -80000 },
+    { date: "2026-11-26", desc: "Perlengkapan rumah", cat: "lain", amount: -210000 },
+    { date: "2026-11-27", desc: "Bengkel motor", cat: "lain", amount: -95000 },
+    { date: "2026-11-28", desc: "Sumbangan keluarga", cat: "lain", amount: -280000 },
+    { date: "2026-11-28", desc: "Tambahan sumbangan", cat: "lain", amount: -230000 }
+  ],
+  bills: [
+    { name: "Iuran kesehatan dan pensiun", due: 1, amount: 400000, paid: "2026-11-01" },
+    { name: "Tabungan wajib", due: 3, amount: 1000000, paid: "2026-11-03" },
+    { name: "Listrik PLN", due: 11, amount: 640000, paid: "2026-11-11" },
+    { name: "Air PDAM", due: 11, amount: 180000, paid: "2026-11-11" },
+    { name: "Sewa kos", due: 12, amount: 260000, paid: "2026-11-12" },
+    { name: "Les privat Dimas", due: 13, amount: 350000, paid: null },
+    { name: "Angsuran kartu kredit", due: 17, amount: 240000, paid: "2026-11-17" },
+    { name: "Cicilan paylater", due: 17, amount: 130000, paid: "2026-11-17" }
+  ],
+  debts: [
+    { id: "kartu", name: "Kartu kredit", balance: 4800000, rate: 0.025, min: 240000 },
+    { id: "paylater", name: "Cicilan paylater", balance: 2600000, rate: 0.018, min: 130000 }
+  ],
+  goals: [
+    { id: "darurat", name: "Dompet darurat", target: 73800000, current: 24600000, targetDate: "Februari 2030", note: "6 bulan pengeluaran bersih" },
+    { id: "natal", name: "Tabungan Natal & sekolah", target: 5000000, current: 1200000, targetDate: "31 Desember 2026", note: "Untuk libur akhir tahun dan awal semester" }
+  ],
+  benchmarks: [
+    { label: "Pengeluaran per kapita/bulan", value: 1500556, display: "Rp1.500.556", source: "BPS Susenas 2024" },
+    { label: "Porsi makanan", value: "50,1%", display: "50,1%", source: "BPS Susenas 2024" },
+    { label: "UMP DKI Jakarta 2025", value: 5396761, display: "Rp5.396.761", source: "Permenaker 16/2024" },
+    { label: "Garis kemiskinan/kapita", value: 582932, display: "Rp582.932", source: "BPS Mar 2024" }
+  ],
+  prices: [
+    { item: "Beras medium I", unit: "kg", price: 17250 },
+    { item: "Beras super I", unit: "kg", price: 18200 },
+    { item: "Daging ayam broiler", unit: "kg", price: 39850 },
+    { item: "Daging sapi kualitas I", unit: "kg", price: 153050 },
+    { item: "Telur ayam broiler", unit: "kg", price: 28550 },
+    { item: "Gula pasir lokal", unit: "kg", price: 19750 },
+    { item: "Gula pasir premium", unit: "kg", price: 20500 },
+    { item: "Minyak goreng curah", unit: "liter", price: 20800 },
+    { item: "Minyak goreng bermerek", unit: "liter", price: 24850 },
+    { item: "Cabai rawit", unit: "kg", price: 103300 }
+  ],
+  priceSource: "PIHPS Nasional (Bank Indonesia), 16 Nov 2026, 10.00 WIB"
+};
